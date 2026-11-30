@@ -240,7 +240,7 @@ textarea.input { height: auto; min-height: 76px; padding: 10px 13px; resize: ver
 .veu { position: fixed; inset: 0; z-index: 20; background: rgba(21, 33, 59, .32); opacity: 0; pointer-events: none; transition: opacity .7s ease }
 .app.menu-aberto .veu { opacity: 1; pointer-events: auto }
 
-.pagina { max-width: 1040px; margin: 0 auto; padding: 22px 32px 56px }
+.pagina { width: 100%; padding: 24px 40px 56px }
 .topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 30px }
 .topo-esq { display: flex; align-items: center; gap: 14px; min-width: 0 }
 .topo h1 { font-size: 26px }

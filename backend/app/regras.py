@@ -87,10 +87,13 @@ def linhas_do_mes(usuario: Usuario, mes: str) -> list[dict]:
 def resumo_do_mes(usuario: Usuario, linhas: list[dict]) -> dict:
     total = sum(l["conta"].valor_centavos for l in linhas)
     pagas = [l for l in linhas if l["pagamento"]]
-    abertas = [l for l in linhas if not l["pagamento"]]
+    # Desconto em folha sai do salario sozinho: nao entra no "falta pagar"
+    folha = [l for l in linhas if l["status"] == "folha"]
+    abertas = [l for l in linhas if l["status"] in ("vencida", "vence_em_breve", "pendente")]
     return {
         "total_centavos": total,
         "pago_centavos": sum(l["pagamento"].valor_pago_centavos for l in pagas),
+        "folha_centavos": sum(l["conta"].valor_centavos for l in folha),
         "falta_centavos": sum(l["conta"].valor_centavos for l in abertas),
         "renda_piso_centavos": usuario.renda_piso_centavos,
         "renda_extra_centavos": usuario.renda_extra_centavos,

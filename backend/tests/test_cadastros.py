@@ -129,7 +129,7 @@ def test_pagar_desfazer_e_resumo(pessoa):
     mes = pessoa.client.get("/api/mes/2026-11").get_json()
     assert _status(pessoa) == {"Luz": "pago", "Água": "pendente"}
     assert mes["resumo"] == {
-        "total_centavos": 30000, "pago_centavos": 20000, "falta_centavos": 10000,
+        "total_centavos": 30000, "pago_centavos": 20000, "folha_centavos": 0, "falta_centavos": 10000,
         "renda_piso_centavos": 299000, "renda_extra_centavos": 0, "sobra_centavos": 269000,
         "qtd_pagas": 1, "qtd_total": 2, "qtd_atencao": 0,
     }
@@ -277,3 +277,14 @@ def test_criar_sem_csrf_e_recusado(pessoa):
     r = pessoa.client.post("/api/contas", json=CONTA)
     assert r.status_code == 403
     assert pessoa.client.get("/api/contas").get_json()["contas"] == []
+
+
+def test_folha_nao_entra_no_falta_pagar(pessoa):
+    nova_conta(pessoa, nome="Aluguel", valor_centavos=150000, dia_vencimento=25)
+    nova_conta(pessoa, nome="Consignado", valor_centavos=58313, dia_vencimento=5, desconto_folha=True)
+
+    resumo = pessoa.client.get("/api/mes/2026-11").get_json()["resumo"]
+    assert resumo["total_centavos"] == 208313
+    assert resumo["folha_centavos"] == 58313
+    assert resumo["falta_centavos"] == 150000
+    assert resumo["pago_centavos"] == 0
