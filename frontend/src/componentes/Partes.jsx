@@ -8,15 +8,17 @@ export function Dinheiro({ centavos, className = '' }) {
   return <span className={`num ${className}`}>R$ {inteiro}<small>,{cent}</small></span>
 }
 
-// Topo de cada aba: botao do menu, conteudo da esquerda e acao da direita
-export function Topo({ abrirMenu, children, acao }) {
+// Topo de cada aba: menu na esquerda, `centro` no meio (ex.: o mes, como no
+// prototipo) e a acao principal na direita
+export function Topo({ abrirMenu, children, centro, acao }) {
   return (
     <header className="topo">
       <div className="topo-esq">
         <button type="button" className="redondo" onClick={abrirMenu} aria-label="Abrir menu"><Icone nome="menu" /></button>
         {children}
       </div>
-      {acao}
+      <div className="topo-centro">{centro}</div>
+      <div className="topo-dir">{acao}</div>
     </header>
   )
 }

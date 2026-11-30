@@ -94,10 +94,9 @@ export default function Pagamentos({ abrirMenu, mes, mudarMes, ir, falha }) {
     <>
       <Topo
         abrirMenu={abrirMenu}
+        centro={<NavMes mes={mes} setMes={mudarMes} rotulo={nomeMes(mes)} />}
         acao={<button type="button" className="btn btn-primary" onClick={() => ir('contas', { nova: true })}><Icone nome="plus" /><span>Nova conta</span></button>}
-      >
-        <NavMes mes={mes} setMes={mudarMes} rotulo={nomeMes(mes)} />
-      </Topo>
+      />
 
       <Aviso>{erro}</Aviso>
 

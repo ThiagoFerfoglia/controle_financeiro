@@ -52,9 +52,7 @@ export default function Relatorios({ abrirMenu, mes, mudarMes, falha }) {
 
   return (
     <>
-      <Topo abrirMenu={abrirMenu}>
-        <NavMes mes={mes} setMes={mudarMes} rotulo={nomeMes(mes)} />
-      </Topo>
+      <Topo abrirMenu={abrirMenu} centro={<NavMes mes={mes} setMes={mudarMes} rotulo={nomeMes(mes)} />} />
       <Aviso>{erro}</Aviso>
 
       {editandoRenda && perfil && (
