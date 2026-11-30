@@ -1,7 +1,15 @@
 {
   // Aperte F5 para iniciar. Shift+F5 para parar.
   // Para trocar a opcao, use a lista ao lado do botao verde na aba "Executar e Depurar".
+  // "Em Dia (backend + site)" liga os dois de uma vez: abra http://localhost:5173
   "version": "0.2.0",
+  "compounds": [
+    {
+      "name": "Em Dia (backend + site)",
+      "configurations": ["Backend (Flask)", "Site (React)"],
+      "stopAll": true
+    }
+  ],
   "configurations": [
     {
       "name": "Backend (Flask)",
@@ -13,6 +21,13 @@
       "console": "integratedTerminal",
       "jinja": true,
       "justMyCode": true
+    },
+    {
+      "name": "Site (React)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev",
+      "cwd": "${workspaceFolder}/frontend"
     },
     {
       "name": "Recriar banco com dados de exemplo",

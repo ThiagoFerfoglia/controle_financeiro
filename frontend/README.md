@@ -1,3 +1,50 @@
-# Frontend (React)
+# Frontend (React + Vite)
 
-Reservado para a Fase 2. O visual de referência é o protótipo aprovado em `design/prototipo.html`.
+Visual baseado no protótipo aprovado (`design/prototipo.html`).
+
+## Rodar
+
+Na primeira vez, dentro da pasta `frontend`:
+
+```powershell
+npm install
+```
+
+Depois, com o backend ligado:
+
+```powershell
+npm run dev
+```
+
+Abra http://localhost:5173. Ou, no VS Code, escolha **"Em Dia (backend + site)"** no F5 para ligar os dois juntos.
+
+## Como o site conversa com a API
+
+```
+navegador  --->  Vite (localhost:5173)  --- /api/... --->  Flask (127.0.0.1:5000)
+```
+
+- O navegador só fala com um endereço. O Vite repassa tudo o que começa com `/api` para o Flask. Por isso o cookie de sessão pode ser `SameSite=Strict` e a API não precisa liberar acesso de outros sites (sem CORS).
+- O login fica num cookie `HttpOnly`: o JavaScript da página não consegue ler esse cookie, então um script malicioso não conseguiria roubá-lo.
+- Pedidos que alteram dados levam o cabeçalho `X-CSRF-Token`, que fica só na memória da página (nunca no localStorage).
+- Toda a conversa com a API está em `src/api.js`.
+
+## CSP
+
+Configurada em `vite.config.js`:
+
+- **Versão final** (`npm run build` + `npm run preview`): scripts, estilos e fontes só do próprio site; imagens também aceitam `data:` (o QR code do 2FA). Nada de fora, nada embutido no HTML.
+- **Desenvolvimento** (`npm run dev`): libera scripts e estilos embutidos, porque o Vite precisa deles para atualizar a tela na hora.
+
+As fontes (Manrope e Inter) vêm do próprio projeto, não do Google Fonts.
+
+## Estrutura
+
+```
+src/
+  api.js            conversa com o backend
+  App.jsx           decide qual tela mostrar
+  estilos.css       cores, fontes e componentes do protótipo
+  componentes/      ícones, campos e layout das telas de acesso
+  telas/            Entrar, Cadastro, Configurar2fa, CodigosRecuperacao, Verificar2fa, Inicio
+```
