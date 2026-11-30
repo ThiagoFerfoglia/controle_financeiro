@@ -5,7 +5,8 @@ import react from '@vitejs/plugin-react'
 // /api o Vite repassa para o Flask (127.0.0.1:5000). Para o navegador, site e
 // API sao o MESMO endereco: por isso o cookie de sessao pode ser SameSite=Strict
 // e nao precisamos liberar CORS (outros sites continuam sem acesso a API).
-const API = 'http://127.0.0.1:5000'
+// EMDIA_API troca o endereco do backend (ex.: um servidor de teste em outra porta)
+const API = process.env.EMDIA_API || 'http://127.0.0.1:5000'
 
 // CSP: de onde a pagina pode carregar coisas. Tudo so do proprio site ('self');
 // imagens tambem aceitam data: (o QR code do 2FA). Nada de scripts de fora.

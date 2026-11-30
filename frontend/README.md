@@ -36,15 +36,19 @@ Configurada em `vite.config.js`:
 - **Versão final** (`npm run build` + `npm run preview`): scripts, estilos e fontes só do próprio site; imagens também aceitam `data:` (o QR code do 2FA). Nada de fora, nada embutido no HTML.
 - **Desenvolvimento** (`npm run dev`): libera scripts e estilos embutidos, porque o Vite precisa deles para atualizar a tela na hora.
 
-As fontes (Manrope e Inter) vêm do próprio projeto, não do Google Fonts.
+As fontes (Figtree e Caveat, a letra de mão das anotações da entrada) vêm do próprio projeto, não do Google Fonts.
+
+Para apontar o site para outro backend (por exemplo, um servidor de teste em outra porta), defina `EMDIA_API` antes do `npm run dev`. Sem ela, o site usa `http://127.0.0.1:5000`.
 
 ## Estrutura
 
 ```
 src/
   api.js            conversa com o backend
-  App.jsx           decide qual tela mostrar
-  estilos.css       cores, fontes e componentes do protótipo
-  componentes/      ícones, campos e layout das telas de acesso
-  telas/            Entrar, Cadastro, Configurar2fa, CodigosRecuperacao, Verificar2fa, Inicio
+  formato.js        dinheiro, meses e datas no formato brasileiro
+  App.jsx           decide entre as telas de acesso e o app
+  estilos.css       cores, fontes e componentes (visual "D. Azul")
+  componentes/      ícones, campos, layout da entrada e peças do app
+  telas/            acesso: Entrar, Cadastro, Configurar2fa, CodigosRecuperacao, Verificar2fa
+                    app: Principal (menu recolhido), Pagamentos, Projetos, ContasFixas, Relatorios
 ```

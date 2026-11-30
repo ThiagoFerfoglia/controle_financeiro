@@ -1,7 +1,7 @@
-// Icones de linha (mesmo desenho do prototipo). Sem emojis.
+// Icones de linha. Sem emojis.
 const CAMINHOS = {
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
-  logo: <path d="M6.5 12.5l3.6 3.6 7.4-8" />,
+  logo: <path d="M7 12.5l3.5 3.5L17.5 8.5" />,
   x: <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />,
   alert: <><path d="M12 3.5l9.5 16.5h-19L12 3.5z" /><path d="M12 10v4.5M12 17.2h.01" /></>,
   info: <><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5M12 8h.01" /></>,
@@ -15,7 +15,17 @@ const CAMINHOS = {
   phone: <><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" /><path d="M11 18.5h2" /></>,
   key: <><circle cx="8" cy="15" r="4" /><path d="M11 12l8.5-8.5M16.5 6.5l2.5 2.5M14 9l2 2" /></>,
   logout: <path d="M14.5 4.5h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3M10 16.5l-4.5-4.5L10 7.5M5.5 12h10" />,
-  wifi: <path d="M4 9.5a12 12 0 0 1 16 0M7 13a7.5 7.5 0 0 1 10 0M10 16.4a3 3 0 0 1 4 0M12 19.5h.01" />,
+  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  chevL: <path d="M15 6l-6 6 6 6" />,
+  chevR: <path d="M9 6l6 6-6 6" />,
+  plus: <path d="M12 5v14M5 12h14" />,
+  pagamentos: <><rect x="3" y="4" width="18" height="17" rx="2" /><path d="M3 9h18M8 2v4M16 2v4M9 15l2 2 4-4" /></>,
+  projetos: <path d="M5 21V4h11l-2 4 2 4H5" />,
+  contas: <><path d="M17 2l4 4-4 4" /><path d="M3 11V9a3 3 0 0 1 3-3h15" /><path d="M7 22l-4-4 4-4" /><path d="M21 13v2a3 3 0 0 1-3 3H3" /></>,
+  relatorios: <path d="M5 20V11M11 20V5M17 20v-6M3 20h18" />,
+  lixo: <><path d="M4 7h16M10 11v6M14 11v6" /><path d="M6 7l1 13h10l1-13M9 7V4h6v3" /></>,
+  lapis: <><path d="M4 20h4L19 9l-4-4L4 16v4z" /><path d="M13.5 6.5l4 4" /></>,
+  desfazer: <><path d="M9 14L4 9l5-5" /><path d="M4 9h10a6 6 0 0 1 0 12h-3" /></>,
 }
 
 export default function Icone({ nome, pequeno = false, className = '' }) {

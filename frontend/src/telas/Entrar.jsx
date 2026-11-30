@@ -2,6 +2,11 @@ import { useState } from 'react'
 import { auth } from '../api.js'
 import { Aviso, Campo, CampoSenha } from '../componentes/Campos.jsx'
 
+function saudacao() {
+  const h = new Date().getHours()
+  return h < 12 ? 'Bom dia.' : h < 18 ? 'Boa tarde.' : 'Boa noite.'
+}
+
 export default function Entrar({ aoAvancar, irParaCadastro, aviso }) {
   const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')
@@ -27,8 +32,8 @@ export default function Entrar({ aoAvancar, irParaCadastro, aviso }) {
   return (
     <>
       <div className="auth-head">
-        <h1>Entrar</h1>
-        <p>Acesse suas contas e projetos.</p>
+        <p className="auth-saud">{saudacao()}</p>
+        <h1>Veja como está o seu mês<span className="ponto">.</span></h1>
       </div>
       {aviso && <Aviso tipo="ok">{aviso}</Aviso>}
       <form className="form" onSubmit={enviar} noValidate>
@@ -38,13 +43,13 @@ export default function Entrar({ aoAvancar, irParaCadastro, aviso }) {
           autoComplete="username" inputMode="email" autoFocus maxLength={254} placeholder="nome@exemplo.com"
         />
         <CampoSenha value={senha} onChange={(e) => setSenha(e.target.value)} autoComplete="current-password" />
-        <button className="btn btn-primary btn-lg btn-block" disabled={enviando}>
-          {enviando ? 'Entrando...' : 'Entrar'}
-        </button>
+        <div className="acoes">
+          <button className="btn btn-primary btn-lg" disabled={enviando}>
+            {enviando ? 'Entrando...' : 'Entrar'}
+          </button>
+          <button type="button" className="btn btn-outline btn-lg" onClick={irParaCadastro}>Criar conta</button>
+        </div>
       </form>
-      <p className="auth-alt">
-        Ainda não tem acesso? <button type="button" className="link-btn" onClick={irParaCadastro}>Criar conta</button>
-      </p>
     </>
   )
 }

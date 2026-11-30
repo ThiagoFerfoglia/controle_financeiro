@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/manrope'
-import '@fontsource-variable/inter'
+import '@fontsource-variable/figtree'
+import '@fontsource-variable/caveat'
 import './estilos.css'
 import App from './App.jsx'
 

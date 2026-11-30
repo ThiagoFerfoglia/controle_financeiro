@@ -6,7 +6,7 @@ import Cadastro from './telas/Cadastro.jsx'
 import CodigosRecuperacao from './telas/CodigosRecuperacao.jsx'
 import Configurar2fa from './telas/Configurar2fa.jsx'
 import Entrar from './telas/Entrar.jsx'
-import Inicio from './telas/Inicio.jsx'
+import Principal from './telas/Principal.jsx'
 import Verificar2fa from './telas/Verificar2fa.jsx'
 
 // Etapas do acesso:
@@ -42,13 +42,20 @@ export default function App() {
   if (etapa === 'carregando') {
     return (
       <div className="loading" aria-busy="true" aria-label="Carregando">
-        <span className="logo"><Icone nome="logo" /></span>
+        <span className="marca-sinal"><Icone nome="logo" /></span>
       </div>
     )
   }
 
   if (etapa === 'inicio' && usuario) {
-    return <Inicio usuario={usuario} codigosRestantes={restantes} aoSair={() => sair('Você saiu da sua conta.')} />
+    return (
+      <Principal
+        usuario={usuario}
+        codigosRestantes={restantes}
+        aoSair={() => sair('Você saiu da sua conta.')}
+        aoSessaoExpirada={() => sair('Sua sessão terminou. Entre de novo.')}
+      />
+    )
   }
 
   const telas = {
@@ -72,7 +79,7 @@ export default function App() {
   }
 
   return (
-    <LayoutAuth etapa={etapa} largo={etapa === 'configurar_2fa' || etapa === 'codigos'}>
+    <LayoutAuth etapa={etapa} cartao={etapa === 'configurar_2fa' || etapa === 'codigos'}>
       {telas[etapa] ?? telas.entrar}
     </LayoutAuth>
   )

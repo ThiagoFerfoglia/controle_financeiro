@@ -3,9 +3,9 @@ import Icone from './Icone.jsx'
 
 export function Marca() {
   return (
-    <div className="brand">
-      <span className="logo"><Icone nome="logo" /></span>
-      <span className="brand-name">Em Dia</span>
+    <div className="marca">
+      <span className="marca-sinal"><Icone nome="logo" /></span>
+      Em Dia
     </div>
   )
 }

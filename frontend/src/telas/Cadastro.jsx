@@ -50,8 +50,7 @@ export default function Cadastro({ aoAvancar, irParaEntrar }) {
   return (
     <>
       <div className="auth-head">
-        <h1>Criar conta</h1>
-        <p>Cada pessoa tem o próprio acesso e vê só as próprias contas.</p>
+        <h1>Criar conta<span className="ponto">.</span></h1>
       </div>
       <form className="form" onSubmit={enviar} noValidate>
         <Aviso>{erro}</Aviso>

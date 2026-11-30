@@ -40,7 +40,7 @@ export default function Verificar2fa({ aoEntrar, aoVoltar }) {
     <>
       <Voltar onClick={() => aoVoltar()} />
       <div className="auth-head">
-        <h1>Verificação em duas etapas</h1>
+        <h1>Verificação em duas etapas<span className="ponto">.</span></h1>
         <p>
           {recuperacao
             ? 'Digite um dos códigos de recuperação que você guardou.'
