@@ -18,8 +18,12 @@ def registrar_comandos(app: Flask) -> None:
         """APAGA o banco e recria com os dados de exemplo do prototipo."""
         db.drop_all()
         db.create_all()
-        popular_exemplo()
+        senhas = popular_exemplo()
         click.echo(f"Banco recriado com dados de exemplo em: {_caminho_banco()}")
+        click.echo("Usuários de exemplo (as senhas mudam a cada recriação):")
+        for email, senha in senhas.items():
+            click.echo(f"  {email}  senha: {senha}")
+        click.echo("No primeiro login cada um configura o app autenticador (2FA).")
 
     @app.cli.command("criar-banco")
     def criar_banco():

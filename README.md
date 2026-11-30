@@ -47,6 +47,22 @@ Para apagar e recriar o banco com os dados de exemplo do protótipo, escolha "Re
 
 Dinheiro é guardado em centavos (`39000` = R$ 390,00) e mês como texto `AAAA-MM`.
 
+O comando de exemplo cria dois usuários (`thiago@exemplo.com` e `esposa@exemplo.com`) e mostra no terminal uma senha aleatória para cada um.
+
+## Segurança
+
+Cada pessoa tem o próprio login e só vê as próprias contas e projetos.
+
+- **Senhas:** guardadas só como hash Argon2id. Exigem 10+ caracteres com maiúscula, minúscula, número e símbolo, sem palavras fáceis nem o próprio nome.
+- **Dois fatores (2FA):** obrigatório para todos, com app autenticador (Google Authenticator, Microsoft Authenticator...) e 8 códigos de recuperação de uso único.
+- **Bloqueio:** 5 tentativas erradas (senha ou código) bloqueiam a conta por 15 minutos.
+- **Sessão:** token aleatório em cookie `HttpOnly` + `SameSite=Strict`; no banco fica só o hash. Ações que alteram dados exigem o cabeçalho `X-CSRF-Token`.
+- **Acesso:** toda consulta filtra pelo dono; pedir o id de algo de outra pessoa responde 404.
+- **Validação:** todo JSON é validado (campos extras, tipos, tamanhos); textos recusam `<`, `>` e caracteres de controle. Consultas sempre parametrizadas pelo SQLAlchemy (sem SQL montado à mão).
+- **Cabeçalhos:** CSP `default-src 'none'`, `X-Frame-Options`, `nosniff`, `Referrer-Policy` e `Cache-Control: no-store` em toda resposta da API.
+
+Os testes em `backend/tests/test_auth.py` e `backend/tests/test_acesso_e_ataques.py` comprovam cada item acima.
+
 ## Testes
 
 Para rodar os testes:

@@ -14,13 +14,29 @@ def contar(modelo) -> int:
 
 
 def test_dados_de_exemplo_criam_tudo(app):
-    popular_exemplo()
+    senhas = popular_exemplo()
 
+    assert set(senhas) == {"thiago@exemplo.com", "esposa@exemplo.com"}
     assert contar(Usuario) == 2
     assert contar(Conta) == 11
     assert contar(Projeto) == 4
     assert contar(Etapa) == 12
     assert contar(Aporte) == 3
+
+
+def test_cada_usuario_tem_as_proprias_contas(app):
+    popular_exemplo()
+    esposa = db.session.scalar(select(Usuario).where(Usuario.email == "esposa@exemplo.com"))
+
+    assert sorted(c.nome for c in esposa.contas) == ["Condomínio (negociação)", "Luz", "Tenda pós-chaves"]
+
+
+def test_senha_nunca_fica_em_texto(app):
+    senhas = popular_exemplo()
+    thiago = db.session.scalar(select(Usuario).where(Usuario.email == "thiago@exemplo.com"))
+
+    assert thiago.senha_hash.startswith("$argon2id$")
+    assert senhas["thiago@exemplo.com"] not in thiago.senha_hash
 
 
 def test_novembro_tem_internet_e_luz_em_aberto(app):

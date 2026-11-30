@@ -4,10 +4,12 @@ Servem para ver o app funcionando antes de cadastrar tudo de verdade.
 Valores marcados com (exemplo) foram inventados e devem ser corrigidos.
 """
 
+import secrets
 from datetime import date
 
 from .extensoes import db
-from .modelos import Aporte, Casa, Conta, Etapa, Pagamento, Projeto, Usuario
+from .modelos import Aporte, Conta, Etapa, Pagamento, Projeto, Usuario
+from .seguranca.senhas import gerar_hash
 
 
 def reais(valor: float) -> int:
@@ -31,20 +33,30 @@ def _ativa(conta: Conta, mes: str) -> bool:
     return conta.inicio_mes <= mes and (conta.fim_mes is None or mes <= conta.fim_mes)
 
 
-def popular_exemplo() -> None:
-    casa = Casa(nome="Casa do Thiago")
+def _senha_aleatoria() -> str:
+    # Forte por construcao: letras, numeros e simbolo, 16 caracteres.
+    return f"Ex{secrets.token_urlsafe(10)}#7"
+
+
+def popular_exemplo() -> dict[str, str]:
+    """Cria 2 usuarios de exemplo, cada um com as proprias contas.
+
+    Devolve {email: senha}. As senhas sao aleatorias e so aparecem aqui;
+    o 2FA e configurado no primeiro login.
+    """
+    senhas = {"thiago@exemplo.com": _senha_aleatoria(), "esposa@exemplo.com": _senha_aleatoria()}
     voce = Usuario(
-        casa=casa, nome="Thiago", email="thiago@exemplo.com",
+        nome="Thiago", email="thiago@exemplo.com", senha_hash=gerar_hash(senhas["thiago@exemplo.com"]),
         renda_piso_centavos=reais(2990), renda_extra_centavos=reais(1110),
     )
     esposa = Usuario(
-        casa=casa, nome="Esposa", email="esposa@exemplo.com",
+        nome="Esposa", email="esposa@exemplo.com", senha_hash=gerar_hash(senhas["esposa@exemplo.com"]),
         renda_piso_centavos=reais(1640),
     )
 
     def conta(nome, valor, dia, categoria, quem, inicio, fim=None, **extra):
         return Conta(
-            casa=casa, responsavel=quem, nome=nome, valor_centavos=reais(valor),
+            usuario=quem, nome=nome, valor_centavos=reais(valor),
             dia_vencimento=dia, categoria=categoria, inicio_mes=inicio, fim_mes=fim, **extra,
         )
 
@@ -64,7 +76,7 @@ def popular_exemplo() -> None:
         conta("Condomínio (negociação)", 350, 15, "moradia", esposa, "2026-06", "2026-11", parcelado=True),
         conta("Luz", 130, 22, "consumo", esposa, "2026-01"),
     ]
-    db.session.add_all([casa, voce, esposa, *contas])
+    db.session.add_all([voce, esposa, *contas])
 
     # Pagamentos de julho a novembro de 2026, pagos no dia do vencimento.
     # Em novembro ficam em aberto a Internet e a Luz (para mostrar os status).
@@ -82,7 +94,7 @@ def popular_exemplo() -> None:
 
     def projeto(nome, descricao, meta, prazo, cor, status, etapas, aportes=()):
         p = Projeto(
-            casa=casa, nome=nome, descricao=descricao, meta_centavos=reais(meta),
+            usuario=voce, nome=nome, descricao=descricao, meta_centavos=reais(meta),
             prazo_mes=prazo, cor=cor, status=status,
         )
         p.etapas = [Etapa(texto=t, status=s, ordem=i) for i, (t, s) in enumerate(etapas)]
@@ -134,3 +146,4 @@ def popular_exemplo() -> None:
         ),
     ])
     db.session.commit()
+    return senhas
