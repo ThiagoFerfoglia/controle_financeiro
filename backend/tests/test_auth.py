@@ -12,9 +12,13 @@ from .conftest import SENHA_BOA, Pessoa, codigo_do_app
 
 # ---------- Senhas fortes ----------
 
-@pytest.mark.parametrize("senha", ["curta1!A", "semnumero!Abc", "SEMMINUSCULA1!", "semmaiuscula1!", "SemSimbolo123"])
+@pytest.mark.parametrize("senha", ["Ab1!x", "semnumero!Abc", "SEMMINUSCULA1!", "semmaiuscula1!", "SemSimbolo123"])
 def test_senha_fraca_e_recusada(senha):
     assert problemas_da_senha(senha) != []
+
+
+def test_senha_de_6_caracteres_completa_e_aceita():
+    assert problemas_da_senha("Ab1!xY") == []
 
 
 def test_senha_com_palavra_facil_e_recusada():
@@ -80,6 +84,17 @@ def test_cinco_senhas_erradas_bloqueiam_a_conta(app, pessoa):
     assert tentativa.post("/api/auth/login", {"email": pessoa.email, "senha": "Errada!123abc"}).status_code == 429
     # Bloqueada, nem a senha certa entra
     assert tentativa.post("/api/auth/login", {"email": pessoa.email, "senha": SENHA_BOA}).status_code == 429
+
+
+def test_bloqueio_dura_45_segundos(app, pessoa):
+    tentativa = Pessoa(app, "x")
+    for _ in range(5):
+        r = tentativa.post("/api/auth/login", {"email": pessoa.email, "senha": "Errada!123abc"})
+    assert r.status_code == 429
+    assert "45 s" in r.get_json()["erro"]
+    usuario = db.session.scalar(select(Usuario).where(Usuario.email == pessoa.email))
+    restante = (usuario.bloqueado_ate - datetime.now()).total_seconds()
+    assert 40 < restante <= 45
 
 
 def test_bloqueio_acaba_depois_do_tempo(app, pessoa):

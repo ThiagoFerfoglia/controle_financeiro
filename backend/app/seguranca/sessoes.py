@@ -8,10 +8,11 @@ Como funciona:
 3. Toda requisicao que MUDA dados precisa do cabecalho X-CSRF-Token, que o
    frontend recebe no login. Outro site nao tem como saber esse valor.
 4. A sessao so da acesso aos dados depois do segundo fator (2FA).
-5. Muitas tentativas erradas bloqueiam a conta por alguns minutos.
+5. Muitas tentativas erradas bloqueiam a conta por alguns segundos.
 """
 
 import hashlib
+import math
 import secrets
 from datetime import datetime, timedelta
 from functools import wraps
@@ -27,7 +28,7 @@ COOKIE = "emdia_sessao"
 DURACAO_SESSAO = timedelta(days=14)  # renovada a cada uso
 DURACAO_PARCIAL = timedelta(minutes=10)  # tempo para digitar o codigo do 2FA
 MAX_TENTATIVAS = 5
-TEMPO_BLOQUEIO = timedelta(minutes=15)
+TEMPO_BLOQUEIO = timedelta(seconds=45)
 _METODOS_QUE_MUDAM = {"POST", "PUT", "PATCH", "DELETE"}
 
 
@@ -37,11 +38,11 @@ def _hash_token(token: str) -> str:
 
 # ---------- Bloqueio por tentativas ----------
 
-def minutos_de_bloqueio(usuario: Usuario) -> int:
-    """0 se a conta esta liberada; senao, quantos minutos faltam."""
+def segundos_de_bloqueio(usuario: Usuario) -> int:
+    """0 se a conta esta liberada; senao, quantos segundos faltam."""
     if usuario.bloqueado_ate and usuario.bloqueado_ate > datetime.now():
         segundos = (usuario.bloqueado_ate - datetime.now()).total_seconds()
-        return max(1, round(segundos / 60))
+        return max(1, math.ceil(segundos))
     return 0
 
 
@@ -60,8 +61,8 @@ def registrar_sucesso(usuario: Usuario) -> None:
     usuario.ultimo_login_em = datetime.now()
 
 
-def erro_bloqueado(minutos: int) -> ErroApi:
-    return ErroApi(429, f"Muitas tentativas erradas. Tente de novo em {minutos} min.")
+def erro_bloqueado(segundos: int) -> ErroApi:
+    return ErroApi(429, f"Muitas tentativas erradas. Tente de novo em {segundos} s.")
 
 
 # ---------- Sessoes ----------

@@ -25,7 +25,7 @@ from ..seguranca import dois_fatores as dfa
 from ..seguranca.senhas import HASH_FALSO, conferir_senha, gerar_hash, precisa_novo_hash, problemas_da_senha
 from ..seguranca.sessoes import (
     apagar_cookie, criar_sessao, erro_bloqueado, exige_login, gravar_cookie,
-    minutos_de_bloqueio, registrar_falha, registrar_sucesso,
+    segundos_de_bloqueio, registrar_falha, registrar_sucesso,
 )
 from ..seguranca.validacao import Email, Entrada, ErroApi, TextoLimpo, ler_json
 
@@ -93,12 +93,12 @@ def login():
     if usuario is None:
         conferir_senha(HASH_FALSO, dados.senha)  # gasta o mesmo tempo de um login real
         raise ErroApi(401, MSG_LOGIN_INVALIDO)
-    if minutos := minutos_de_bloqueio(usuario):
-        raise erro_bloqueado(minutos)
+    if segundos := segundos_de_bloqueio(usuario):
+        raise erro_bloqueado(segundos)
     if not conferir_senha(usuario.senha_hash, dados.senha):
         registrar_falha(usuario)
-        if minutos := minutos_de_bloqueio(usuario):
-            raise erro_bloqueado(minutos)
+        if segundos := segundos_de_bloqueio(usuario):
+            raise erro_bloqueado(segundos)
         raise ErroApi(401, MSG_LOGIN_INVALIDO)
 
     if precisa_novo_hash(usuario.senha_hash):
@@ -134,8 +134,8 @@ def ativar_2fa():
         raise ErroApi(409, "A verificação em duas etapas já está ativa.")
     if not usuario.totp_segredo:
         raise ErroApi(400, "Gere o QR code antes de ativar.", etapa="configurar_2fa")
-    if minutos := minutos_de_bloqueio(usuario):
-        raise erro_bloqueado(minutos)
+    if segundos := segundos_de_bloqueio(usuario):
+        raise erro_bloqueado(segundos)
     if not dfa.conferir_codigo_app(usuario, dados.codigo):
         registrar_falha(usuario)
         raise ErroApi(400, MSG_CODIGO_INVALIDO, {"codigo": MSG_CODIGO_INVALIDO})
@@ -152,16 +152,16 @@ def verificar_2fa():
     dados = ler_json(CodigoEntrada)
     if not usuario.totp_ativo:
         raise ErroApi(400, "Configure a verificação em duas etapas primeiro.", etapa="configurar_2fa")
-    if minutos := minutos_de_bloqueio(usuario):
-        raise erro_bloqueado(minutos)
+    if segundos := segundos_de_bloqueio(usuario):
+        raise erro_bloqueado(segundos)
 
     usou_recuperacao = False
     if not dfa.conferir_codigo_app(usuario, dados.codigo):
         usou_recuperacao = dfa.usar_codigo_recuperacao(usuario, dados.codigo)
         if not usou_recuperacao:
             registrar_falha(usuario)
-            if minutos := minutos_de_bloqueio(usuario):
-                raise erro_bloqueado(minutos)
+            if segundos := segundos_de_bloqueio(usuario):
+                raise erro_bloqueado(segundos)
             raise ErroApi(400, MSG_CODIGO_INVALIDO, {"codigo": MSG_CODIGO_INVALIDO})
 
     extra = {"codigos_restantes": dfa.codigos_restantes(usuario)} if usou_recuperacao else {}

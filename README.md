@@ -53,9 +53,9 @@ O comando de exemplo cria dois usuários (`thiago@exemplo.com` e `esposa@exemplo
 
 Cada pessoa tem o próprio login e só vê as próprias contas e projetos.
 
-- **Senhas:** guardadas só como hash Argon2id. Exigem 10+ caracteres com maiúscula, minúscula, número e símbolo, sem palavras fáceis nem o próprio nome.
+- **Senhas:** guardadas só como hash Argon2id. Exigem 6+ caracteres com maiúscula, minúscula, número e símbolo, sem palavras fáceis nem o próprio nome.
 - **Dois fatores (2FA):** obrigatório para todos, com app autenticador (Google Authenticator, Microsoft Authenticator...) e 8 códigos de recuperação de uso único.
-- **Bloqueio:** 5 tentativas erradas (senha ou código) bloqueiam a conta por 15 minutos.
+- **Bloqueio:** 5 tentativas erradas (senha ou código) bloqueiam a conta por 45 segundos.
 - **Sessão:** token aleatório em cookie `HttpOnly` + `SameSite=Strict`; no banco fica só o hash. Ações que alteram dados exigem o cabeçalho `X-CSRF-Token`.
 - **Acesso:** toda consulta filtra pelo dono; pedir o id de algo de outra pessoa responde 404.
 - **Validação:** todo JSON é validado (campos extras, tipos, tamanhos); textos recusam `<`, `>` e caracteres de controle. Consultas sempre parametrizadas pelo SQLAlchemy (sem SQL montado à mão).

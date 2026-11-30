@@ -11,7 +11,7 @@ from argon2.exceptions import InvalidHashError, VerificationError, VerifyMismatc
 
 _hasher = PasswordHasher()  # Argon2id com os parametros recomendados pela biblioteca
 
-SENHA_MIN = 10
+SENHA_MIN = 6
 SENHA_MAX = 128
 
 # Pedacos que tornam uma senha facil de adivinhar.
