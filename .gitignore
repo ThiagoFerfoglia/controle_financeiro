@@ -1,0 +1,22 @@
+#ignorar arquivos .env
+.env
+
+design
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Banco de dados local
+*.db
+*.sqlite3
+instance/
+
+# Node / React
+node_modules/
+dist/
+
+# Editor e sistema
+.vscode/
+Thumbs.db
