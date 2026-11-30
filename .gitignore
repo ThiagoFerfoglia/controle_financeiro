@@ -18,5 +18,7 @@ node_modules/
 dist/
 
 # Editor e sistema
-.vscode/
+.vscode/*
+!.vscode/launch.json
+!.vscode/settings.json
 Thumbs.db

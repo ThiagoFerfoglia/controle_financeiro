@@ -1,0 +1,17 @@
+{
+  // Aperte F5 para iniciar o backend. Shift+F5 para parar.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Backend (Flask)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/backend/run.py",
+      "cwd": "${workspaceFolder}/backend",
+      "python": "${workspaceFolder}/backend/.venv/Scripts/python.exe",
+      "console": "integratedTerminal",
+      "jinja": true,
+      "justMyCode": true
+    }
+  ]
+}
