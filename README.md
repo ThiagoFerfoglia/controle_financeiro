@@ -33,6 +33,22 @@ Para iniciar o servidor:
 
 Abra http://127.0.0.1:5000/api/saude no navegador. Deve aparecer `"status": "ok"`.
 
+Ou aperte **F5** no VS Code (configuração "Backend (Flask)").
+
+## Banco de dados
+
+SQLite, num arquivo só: `backend/instance/emdia.db` (fora do git). As tabelas nascem do código em `backend/app/modelos.py` e são criadas sozinhas quando o servidor sobe.
+
+Para apagar e recriar o banco com os dados de exemplo do protótipo, escolha "Recriar banco com dados de exemplo" no F5, ou rode:
+
+```powershell
+.\.venv\Scripts\python.exe -m flask --app run banco-exemplo
+```
+
+Dinheiro é guardado em centavos (`39000` = R$ 390,00) e mês como texto `AAAA-MM`.
+
+## Testes
+
 Para rodar os testes:
 
 ```powershell

@@ -1,5 +1,6 @@
 {
-  // Aperte F5 para iniciar o backend. Shift+F5 para parar.
+  // Aperte F5 para iniciar. Shift+F5 para parar.
+  // Para trocar a opcao, use a lista ao lado do botao verde na aba "Executar e Depurar".
   "version": "0.2.0",
   "configurations": [
     {
@@ -11,6 +12,17 @@
       "python": "${workspaceFolder}/backend/.venv/Scripts/python.exe",
       "console": "integratedTerminal",
       "jinja": true,
+      "justMyCode": true
+    },
+    {
+      "name": "Recriar banco com dados de exemplo",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "flask",
+      "args": ["--app", "run", "banco-exemplo"],
+      "cwd": "${workspaceFolder}/backend",
+      "python": "${workspaceFolder}/backend/.venv/Scripts/python.exe",
+      "console": "integratedTerminal",
       "justMyCode": true
     }
   ]
