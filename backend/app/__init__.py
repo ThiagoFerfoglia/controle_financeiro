@@ -57,7 +57,8 @@ def create_app(config: dict | None = None) -> Flask:
 
     from .comandos import registrar_comandos
     from .rotas.auth import bp as auth_bp
-    from .rotas.dados import bp as dados_bp
+    from .rotas.contas import bp as contas_bp
+    from .rotas.projetos import bp as projetos_bp
     from .rotas.saude import bp as saude_bp
     from .seguranca.cabecalhos import registrar_cabecalhos
 
@@ -65,7 +66,8 @@ def create_app(config: dict | None = None) -> Flask:
     registrar_cabecalhos(app)
     app.register_blueprint(saude_bp, url_prefix="/api")
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
-    app.register_blueprint(dados_bp, url_prefix="/api")
+    app.register_blueprint(contas_bp, url_prefix="/api")
+    app.register_blueprint(projetos_bp, url_prefix="/api")
 
     @app.errorhandler(ErroApi)
     def erro_api(e: ErroApi):

@@ -12,6 +12,7 @@ Defesas contra ataques comuns:
 
 import re
 import unicodedata
+from datetime import date
 from typing import Annotated, Any, TypeVar
 
 from flask import request
@@ -19,6 +20,7 @@ from pydantic import AfterValidator, BaseModel, ConfigDict, ValidationError
 
 _PROIBIDOS = re.compile(r"[<>\x00-\x1f\x7f]")
 _EMAIL = re.compile(r"^[^@\s<>\"']+@[^@\s<>\"']+\.[a-z]{2,}$")
+_MES = re.compile(r"^(\d{4})-(0[1-9]|1[0-2])$")
 
 
 class ErroApi(Exception):
@@ -52,7 +54,27 @@ def _email_valido(valor: str) -> str:
     return valor
 
 
+def mes_valido(valor: str) -> str:
+    """Mes no formato AAAA-MM, entre 2000 e 2100."""
+    achado = _MES.fullmatch(valor)
+    if not achado or not 2000 <= int(achado.group(1)) <= 2100:
+        raise ValueError("Informe o mês no formato AAAA-MM, como 2026-11.")
+    return valor
+
+
+def _data_valida(valor: str) -> date:
+    try:
+        data = date.fromisoformat(valor)
+    except ValueError:
+        raise ValueError("Informe a data no formato AAAA-MM-DD, como 2026-11-30.") from None
+    if not 2000 <= data.year <= 2100:
+        raise ValueError("Informe uma data entre 2000 e 2100.")
+    return data
+
+
 TextoLimpo = Annotated[str, AfterValidator(_texto_limpo)]
+Mes = Annotated[str, AfterValidator(mes_valido)]
+Data = Annotated[str, AfterValidator(_data_valida)]  # chega texto, sai date
 Email = Annotated[str, AfterValidator(_email_valido)]
 
 
@@ -77,6 +99,14 @@ def _traduzir(erro: dict) -> str:
     tipo, ctx = erro["type"], erro.get("ctx", {})
     if tipo == "value_error":
         return str(ctx.get("error", "Valor inválido."))
+    if tipo == "greater_than":
+        return "Informe um valor maior que zero." if ctx.get("gt") == 0 else f"Use um valor maior que {ctx.get('gt')}."
+    if tipo == "greater_than_equal":
+        return "O valor não pode ser negativo." if ctx.get("ge") == 0 else f"Use um valor a partir de {ctx.get('ge')}."
+    if tipo == "less_than_equal":
+        return f"Use um valor até {ctx.get('le')}."
+    if tipo == "literal_error":
+        return f"Escolha uma das opções: {ctx.get('expected')}."
     if tipo == "string_too_long":
         return f"Use no máximo {ctx.get('max_length')} caracteres."
     if tipo == "string_too_short":

@@ -49,6 +49,23 @@ Dinheiro é guardado em centavos (`39000` = R$ 390,00) e mês como texto `AAAA-M
 
 O comando de exemplo cria dois usuários (`thiago@exemplo.com` e `esposa@exemplo.com`) e mostra no terminal uma senha aleatória para cada um.
 
+## API
+
+Tudo em `/api`, sempre JSON. Fora o login, toda rota exige estar logado, e as que alteram dados exigem o cabeçalho `X-CSRF-Token`.
+
+| O quê | Rotas |
+|---|---|
+| Login | `POST /auth/cadastro`, `/auth/login`, `/auth/2fa/configurar`, `/auth/2fa/ativar`, `/auth/2fa/verificar`, `/auth/logout`, `GET /auth/eu` |
+| Perfil e renda | `GET` e `PATCH /perfil` |
+| Contas fixas | `GET` e `POST /contas`, `GET`, `PATCH` e `DELETE /contas/<id>` |
+| Mês | `GET /mes/AAAA-MM`: contas do mês com vencimento, status e resumo |
+| Pagamentos | `POST /contas/<id>/pagamentos` (marca paga), `DELETE /contas/<id>/pagamentos/AAAA-MM` (desfaz) |
+| Projetos | `GET` e `POST /projetos`, `GET`, `PATCH` e `DELETE /projetos/<id>` |
+| Etapas (quadro) | `POST /projetos/<id>/etapas`, `PATCH /etapas/<id>` (texto, coluna, posição), `DELETE /etapas/<id>` |
+| Aportes | `POST /projetos/<id>/aportes`, `DELETE /aportes/<id>` |
+
+Status de uma conta no mês: `pago`, `folha` (desconto em folha), `vencida`, `vence_em_breve` (até 3 dias) ou `pendente`. As regras ficam em `backend/app/regras.py`.
+
 ## Segurança
 
 Cada pessoa tem o próprio login e só vê as próprias contas e projetos.
