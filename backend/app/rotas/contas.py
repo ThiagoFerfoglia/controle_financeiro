@@ -8,6 +8,7 @@
 
     GET    /api/mes/<AAAA-MM>                   contas do mes com status + resumo
     POST   /api/contas/<id>/pagamentos          marca como paga num mes
+    PATCH  /api/contas/<id>/pagamentos/<mes>    corrige valor ou data do pagamento
     DELETE /api/contas/<id>/pagamentos/<mes>    desfaz o pagamento
 
     GET    /api/perfil                          nome, e-mail e renda
@@ -69,6 +70,11 @@ class PagamentoNovo(Entrada):
     mes: Mes
     pago_em: Data = None  # vazio = hoje
     valor_pago_centavos: Valor = None  # vazio = valor da conta
+
+
+class PagamentoEdicao(Entrada):
+    pago_em: Data = None
+    valor_pago_centavos: Valor = None
 
 
 class PerfilEdicao(Entrada):
@@ -189,6 +195,19 @@ def pagar(conta_id: int):
     conta.pagamentos.append(pagamento)
     db.session.commit()
     return {"pagamento": pagamento_json(pagamento)}, 201
+
+
+@bp.patch("/contas/<int:conta_id>/pagamentos/<mes>")
+@exige_login()
+def editar_pagamento(conta_id: int, mes: str):
+    """Contas variam (luz, agua): corrige o valor pago ou a data."""
+    conta = do_usuario(Conta, conta_id)
+    pagamento = next((p for p in conta.pagamentos if p.mes == mes), None)
+    if pagamento is None:
+        raise ErroApi(404, "Não há pagamento dessa conta nesse mês.")
+    aplicar(pagamento, ler_json(PagamentoEdicao).model_dump(exclude_unset=True))
+    db.session.commit()
+    return {"pagamento": pagamento_json(pagamento)}
 
 
 @bp.delete("/contas/<int:conta_id>/pagamentos/<mes>")

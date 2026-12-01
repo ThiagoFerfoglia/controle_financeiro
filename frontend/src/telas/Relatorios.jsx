@@ -11,9 +11,11 @@ const COR_CAT = { moradia: 'c1', educacao: 'c5', cartao: 'c4', dividas: 'c2', se
 // Numeros do mes a partir da resposta de /api/mes (mesma conta da tela Pagamentos)
 function numeros(dados) {
   const contas = dados.contas
-  const total = contas.reduce((s, c) => s + c.valor_centavos, 0)
   const falta = contas.filter((c) => ABERTAS.includes(c.status)).reduce((s, c) => s + c.valor_centavos, 0)
-  return { total, falta, quitado: total - falta }
+  // Conta paga entra com o valor que foi pago de verdade (contas variam)
+  const quitado = contas.filter((c) => !ABERTAS.includes(c.status))
+    .reduce((s, c) => s + (c.pagamento?.valor_pago_centavos ?? c.valor_centavos), 0)
+  return { total: falta + quitado, falta, quitado }
 }
 
 export default function Relatorios({ abrirMenu, mes, mudarMes, falha }) {
@@ -44,7 +46,7 @@ export default function Relatorios({ abrirMenu, mes, mudarMes, falha }) {
   const renda = perfil ? perfil.renda_piso_centavos + perfil.renda_extra_centavos : 0
 
   const porCategoria = atual
-    ? Object.entries(atual.contas.reduce((acc, c) => ({ ...acc, [c.categoria]: (acc[c.categoria] || 0) + c.valor_centavos }), {}))
+    ? Object.entries(atual.contas.reduce((acc, c) => ({ ...acc, [c.categoria]: (acc[c.categoria] || 0) + (c.pagamento?.valor_pago_centavos ?? c.valor_centavos) }), {}))
       .sort((a, b) => b[1] - a[1])
     : []
   const maiorCat = porCategoria[0]?.[1] || 1

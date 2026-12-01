@@ -256,6 +256,7 @@ def test_nao_da_para_mexer_em_nada_de_outra_pessoa(app, pessoa):
     tentativas = [
         ("PATCH", f"/api/contas/{conta['id']}", {"valor_centavos": 1}),
         ("POST", f"/api/contas/{conta['id']}/pagamentos", {"mes": "2026-11"}),
+        ("PATCH", f"/api/contas/{conta['id']}/pagamentos/2026-11", {"valor_pago_centavos": 1}),
         ("DELETE", f"/api/contas/{conta['id']}/pagamentos/2026-11", None),
         ("PATCH", f"/api/projetos/{projeto['id']}", {"nome": "Meu"}),
         ("POST", f"/api/projetos/{projeto['id']}/etapas", {"texto": "x"}),
@@ -288,3 +289,19 @@ def test_folha_nao_entra_no_falta_pagar(pessoa):
     assert resumo["folha_centavos"] == 58313
     assert resumo["falta_centavos"] == 150000
     assert resumo["pago_centavos"] == 0
+
+
+def test_pagar_com_outro_valor_e_corrigir_depois(pessoa):
+    luz = nova_conta(pessoa, nome="Luz", valor_centavos=20000, dia_vencimento=10)
+
+    r = enviar(pessoa, "POST", f"/api/contas/{luz['id']}/pagamentos", {"mes": "2026-11", "valor_pago_centavos": 21437})
+    assert r.get_json()["pagamento"]["valor_pago_centavos"] == 21437
+
+    r = enviar(pessoa, "PATCH", f"/api/contas/{luz['id']}/pagamentos/2026-11", {"valor_pago_centavos": 19990})
+    assert r.status_code == 200
+    assert r.get_json()["pagamento"] == {"mes": "2026-11", "pago_em": "2026-11-20", "valor_pago_centavos": 19990}
+    assert pessoa.client.get("/api/mes/2026-11").get_json()["resumo"]["pago_centavos"] == 19990
+
+    # Valor invalido, mes sem pagamento e conta de outra pessoa
+    assert enviar(pessoa, "PATCH", f"/api/contas/{luz['id']}/pagamentos/2026-11", {"valor_pago_centavos": 0}).status_code == 422
+    assert enviar(pessoa, "PATCH", f"/api/contas/{luz['id']}/pagamentos/2026-12", {"valor_pago_centavos": 100}).status_code == 404

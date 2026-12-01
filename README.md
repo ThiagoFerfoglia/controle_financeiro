@@ -63,7 +63,7 @@ Tudo em `/api`, sempre JSON. Fora o login, toda rota exige estar logado, e as qu
 | Perfil e renda | `GET` e `PATCH /perfil` |
 | Contas fixas | `GET` e `POST /contas`, `GET`, `PATCH` e `DELETE /contas/<id>` |
 | Mês | `GET /mes/AAAA-MM`: contas do mês com vencimento, status e resumo |
-| Pagamentos | `POST /contas/<id>/pagamentos` (marca paga), `DELETE /contas/<id>/pagamentos/AAAA-MM` (desfaz) |
+| Pagamentos | `POST /contas/<id>/pagamentos` (marca paga, com valor opcional), `PATCH /contas/<id>/pagamentos/AAAA-MM` (corrige valor ou data), `DELETE /contas/<id>/pagamentos/AAAA-MM` (desfaz) |
 | Projetos | `GET` e `POST /projetos`, `GET`, `PATCH` e `DELETE /projetos/<id>` |
 | Etapas (quadro) | `POST /projetos/<id>/etapas`, `PATCH /etapas/<id>` (texto, coluna, posição), `DELETE /etapas/<id>` |
 | Aportes | `POST /projetos/<id>/aportes`, `DELETE /aportes/<id>` |

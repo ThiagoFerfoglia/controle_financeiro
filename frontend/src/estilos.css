@@ -285,6 +285,45 @@ textarea.input { height: auto; min-height: 76px; padding: 10px 13px; resize: ver
 .linha.paga .nome b, .linha.paga .valor { color: var(--fg-2); font-weight: 700 }
 .sep { padding: 10px 18px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--fg-2); background: var(--surface-2); border-top: 1px solid var(--line) }
 
+/* Painel do mes: numero grande, rosca do que ja foi pago e a sobra */
+.painel-mes { display: grid; grid-template-columns: minmax(0, 1.3fr) auto minmax(220px, .8fr); gap: 24px 48px; align-items: center; margin-bottom: 34px }
+.hero-frase { margin-top: 12px; font-size: 15px; color: var(--fg-2) }
+.hero-frase strong { color: var(--fg) }
+.rosca { display: flex; align-items: center; gap: 18px }
+.rosca svg { width: 128px; height: 128px; flex: none }
+.rosca-pct { font: 800 20px var(--font); fill: var(--fg); letter-spacing: -.02em }
+.rosca-rot { font: 650 10px var(--font); fill: var(--fg-2) }
+.legenda-rosca { display: flex; flex-direction: column; gap: 10px; font-size: 14px; font-weight: 650; color: var(--fg-2) }
+.legenda-rosca li { display: grid; grid-template-columns: 12px auto; gap: 2px 8px; align-items: center }
+.legenda-rosca i { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--line) }
+.legenda-rosca .num { grid-column: 2; color: var(--fg); font-size: 17px; font-weight: 800 }
+.seu-mes { margin: 0; border-left: 1.5px solid var(--line); padding-left: 28px; display: flex; flex-direction: column; gap: 10px }
+.seu-mes div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px }
+.seu-mes dt { color: var(--fg-2); font-weight: 650; font-size: 14.5px }
+.seu-mes dd { margin: 0; font-weight: 800; font-size: 16px }
+.seu-mes .sobra { border-top: 1px solid var(--line); padding-top: 10px }
+.seu-mes .sobra dd { font-size: 21px; letter-spacing: -.02em }
+
+/* Faixa do calendario do mes */
+.calendario { margin-bottom: 34px }
+.cal-faixa { display: grid; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 10px; overflow-x: auto }
+.cal-dia { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0 7px; border-radius: 6px; min-width: 26px }
+.cal-dia small { font-size: 10.5px; font-weight: 700; color: var(--fg-3) }
+.cal-dia b { font-size: 14px; font-weight: 700; color: var(--fg-2) }
+.cal-dia.fim { background: var(--surface-2) }
+.cal-dia.tem b { color: var(--fg); font-weight: 800 }
+.cal-dia.hoje { background: var(--azul); }
+.cal-dia.hoje small, .cal-dia.hoje b { color: #fff }
+.pontos { display: flex; gap: 3px; height: 8px; align-items: center }
+.pontos i { width: 7px; height: 7px; border-radius: 50%; background: var(--si) }
+.cal-dia.hoje .pontos i { box-shadow: 0 0 0 1.5px #fff }
+
+/* Novo valor de uma conta */
+.icone-btn.on { background: var(--azul-suave); color: var(--azul) }
+.linha-edicao { display: grid; grid-template-columns: minmax(180px, 240px) minmax(0, 1fr) auto; gap: 8px 18px; align-items: end; padding: 14px 18px 16px 80px; background: var(--surface-2); border-top: 1px dashed var(--line-strong) }
+.linha-edicao p { font-size: 13.5px; padding-bottom: 12px }
+.linha-edicao .acoes { padding-bottom: 4px }
+
 /* ---------- Formularios do app ---------- */
 .painel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; margin-bottom: 26px }
 .painel h2 { font-size: 20px; margin-bottom: 16px }
@@ -377,6 +416,9 @@ textarea.input { height: auto; min-height: 76px; padding: 10px 13px; resize: ver
   .auth-card.cartao { padding: 22px 18px }
   .hero { grid-template-columns: 1fr }
   .hero-info { max-width: 520px }
+  .painel-mes { grid-template-columns: auto minmax(0, 1fr) }
+  .painel-mes .hero-num { grid-column: 1 / -1 }
+  .seu-mes { padding-left: 24px }
   .quadro { grid-template-columns: 1fr }
 }
 @media (max-width: 720px) {
@@ -390,6 +432,11 @@ textarea.input { height: auto; min-height: 76px; padding: 10px 13px; resize: ver
   .linha .badge { grid-column: 2; justify-self: start }
   .linha .valor { grid-row: 1; grid-column: 3 }
   .linha .acao { grid-column: 3; grid-row: 2 }
+  .painel-mes { grid-template-columns: 1fr; gap: 22px }
+  .seu-mes { border-left: 0; padding-left: 0; border-top: 1.5px solid var(--line); padding-top: 14px }
+  .rosca svg { width: 104px; height: 104px }
+  .cal-faixa { grid-template-columns: repeat(31, 30px) !important }
+  .linha-edicao { grid-template-columns: 1fr; padding: 14px }
   .conta { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 14px }
   .conta .tags { grid-column: 1; justify-content: flex-start }
   .conta .valor { grid-row: 1; grid-column: 2 }
